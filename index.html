@@ -46,16 +46,26 @@ p,li,figcaption,dd,small{text-wrap:pretty}
 .nav .links .go:hover{text-decoration:none;background:var(--ink);color:#fff}
 @media (max-width:720px){.nav{gap:8px;height:52px}.brand{font-size:17px}.nav .links{gap:2px}.nav .links a:not(.go){display:none}.nav .links .go{padding:9px 12px}}
 
-/* 最初の画面（2026-11-27、TASK-86）: 本人が 11/26 に合格を出したポートフォリオ（react-shadcn main 3dfe4b0）の Hero に寄せる。
-   背景はデモリールの頭と同じ流れ（世界→オーブ→俯瞰→円盤→殺陣）の約 12.8 秒の輪（hero/、素材はポートフォリオから流用）。
-   止め絵を先に出し、映像が回りだしたら重ねる。映像は「動きを減らす」設定を見ずに常に自動再生（本人 11/26）。縦の画面には縦の版。
-   字は明るく、真ん中に暗がりを敷いて夕景と閃光の上で読ませる */
-.hero{position:relative;display:grid;align-content:center;min-height:clamp(34rem,calc(100svh - 58px),60rem);padding-block:clamp(56px,8vw,120px);background:#2a1b24;color:#f4f5f7;text-align:center;overflow:clip}
-.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.hero-bg img,.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero-bg video{opacity:0;transition:opacity .6s}
-.hero-bg video.on{opacity:1}
-.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 62% 48% at 50% 48%,rgb(14 9 18/.62),rgb(14 9 18/.18) 100%)}
+/* 最初の画面（2026-11-29、TASK-95）: デモリールがポートフォリオの Hero・ここの Hero・下の見本と 3 回続いていた（本人「流石におおい」）ので、
+   Hero はリールをやめ、Netflix のトップの型（少し傾けたサムネの壁が段ごとに横へゆっくり流れ、暗い幕の上に見出し）にする。
+   素材は hero/rail/（リールの場面の切り出し・自分のチャンネルのショート・作品の絵。受託と同じ見た目の円盤・図解の場面、切り抜き・港の場面と受託の作品は使わない）。
+   動画は 1〜2.5 秒・480px 幅・音なし。poster は各動画の 1 フレーム目。画面に入った動画だけ読み込んで回し、出たら止める。
+   動きは「動きを減らす」設定を見ずに常に流す（ポートフォリオの Hero と同じ、本人 11/26） */
+.hero{position:relative;display:grid;align-content:center;min-height:clamp(34rem,calc(100svh - 58px),60rem);padding-block:clamp(56px,8vw,120px);background:#120d14;color:#f4f5f7;text-align:center;overflow:clip}
+.hero-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;--th:clamp(92px,11.5vw,168px);--gap:clamp(8px,.8vw,12px)}
+.wall{position:absolute;left:50%;top:50%;width:150%;display:grid;gap:var(--gap);translate:-50% -50%;rotate:-7deg}
+.row{display:flex;gap:var(--gap);width:max-content;animation:rail var(--dur,90s) linear infinite}
+.row.rev{animation-direction:reverse}
+.row:nth-child(odd){margin-left:calc(var(--th) * -.9)}
+.hero.still .row{animation-play-state:paused}
+@keyframes rail{to{transform:translateX(calc(-50% - var(--gap) / 2))}}
+.tile{position:relative;flex:none;height:var(--th);aspect-ratio:16/9;border-radius:4px;overflow:hidden;background:#2a2230}
+.tile.t{aspect-ratio:9/16}
+.tile img,.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile video{opacity:0;transition:opacity .4s}
+.tile video.on{opacity:1}
+.hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 52% at 50% 50%,rgb(14 9 18/.82),rgb(14 9 18/.5) 70%,rgb(14 9 18/.35)),linear-gradient(rgb(14 9 18/.55),transparent 22%,transparent 72%,rgb(14 9 18/.85))}
+@media (max-width:640px){.hero-bg::after{background:radial-gradient(ellipse 90% 60% at 50% 50%,rgb(14 9 18/.85),rgb(14 9 18/.55) 80%,rgb(14 9 18/.4)),linear-gradient(rgb(14 9 18/.5),transparent 20%,transparent 75%,rgb(14 9 18/.85))}}
 .hero-in{position:relative;z-index:1;width:min(100%,58rem);margin-inline:auto}
 .hero .eyebrow{margin:0 0 18px;font:900 clamp(15px,1.3vw,19px)/1 var(--wide);font-variation-settings:"wdth" 125;letter-spacing:.02em}
 .hero .eyebrow small{font:700 12px/1 var(--sans);letter-spacing:.14em;color:var(--yellow);margin-left:.6em;vertical-align:.1em}
@@ -182,8 +192,7 @@ footer .cred{display:flex;flex-direction:column;gap:4px}
 
 <section class="hero" id="hero">
   <div class="hero-bg" aria-hidden="true">
-    <picture><source media="(orientation: portrait)" srcset="hero/hero-world-portrait.webp"><img src="hero/hero-world.webp" alt="" decoding="async" fetchpriority="high"></picture>
-    <video id="heroVideo" muted loop playsinline autoplay preload="auto"></video>
+    <div class="wall" id="wall"></div>
   </div>
   <div class="wrap hero-in">
     <p class="eyebrow">CADENCE<small>動画制作</small></p>
@@ -319,17 +328,41 @@ if (D.src) {
   $("demoPlayer").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playDemo(); } });
 }
 
-// Hero の背景。縦の画面は縦の版。止め絵の上に、回りだしたら重ねる。画面外・裏のタブでは止める（ポートフォリオの hero-world.tsx と同じ扱い）
+// Hero の背景: サムネの壁（TASK-95）。s- は縦の作品、それ以外は横。VIDS にある物は動画（poster は 1 フレーム目）。
+// 1 段は同じ並びを 2 回続けて置き、半分ずらして輪にする。動画は画面に入ったときだけ src を付けて回し、出たら止める。
+// ページの読み込みが済むまでは動画を読まない（初回の表示を軽くする）。Hero が画面外・裏のタブなら流れも動画も止める
 {
-  const hv = $("heroVideo");
-  hv.muted = true;
-  hv.src = `hero/${matchMedia("(orientation: portrait)").matches ? "hero-world-portrait.mp4" : "hero-world.mp4"}`;
-  hv.addEventListener("playing", () => hv.classList.add("on"));
-  let inView = true;
-  const sync = () => { if (inView && !document.hidden) hv.play().catch(()=>{}); else hv.pause(); };
-  new IntersectionObserver(([en]) => { inView = en.isIntersecting; sync(); }).observe($("hero"));
-  document.addEventListener("visibilitychange", sync);
-  sync();
+  const VIDS = new Set(["r-orb","r-pov","r-battle1","r-battle2","r-map","r-manga","r-shorts","r-build1","r-build2",
+    "s-heian-shokutaku","s-sumo-meshi","s-kamakura-meshi","s-sekigahara-ashigaru","s-tempura-yatai"]);
+  const ROWS = [
+    ["r-orb","w-sekigahara-long","r-battle2","r-route","r-manga","r-build3","r-build2","w-edo-sento","r-map","r-cloudsea"],
+    ["s-heian-shokutaku","s-sanketsu-meshi","r-build1","s-okazu-banzuke","s-sumo-meshi","r-pov","s-meiji-shin-meshi","s-hinawaju","r-shorts","s-yatai-meshi","s-sekigahara-ashigaru","r-cloudsea","s-bannshirou-nikki","s-daiku-gati","s-tempura-yatai","s-mibun-ranking","s-kasai-hochiki","s-kamakura-meshi"],
+    ["r-battle1","r-build3","r-manga","w-edo-sento","r-build1","r-route","r-shorts","w-sekigahara-long","r-pov","r-orb"],
+    ["s-kamakura-meshi","s-kasai-hochiki","r-map","s-mibun-ranking","s-tempura-yatai","r-manga","s-daiku-gati","s-bannshirou-nikki","r-battle2","s-sekigahara-ashigaru","s-yatai-meshi","r-orb","s-hinawaju","s-meiji-shin-meshi","s-sumo-meshi","s-okazu-banzuke","s-sanketsu-meshi","s-heian-shokutaku"],
+  ];
+  const hero = $("hero"), wall = $("wall");
+  const sp = matchMedia("(max-width:640px)").matches, n = sp ? 7 : 6;
+  const tile = (n, mv) => `<div class="tile${n.startsWith("s-") ? " t" : ""}"><img src="hero/rail/${n}.webp" alt="" loading="lazy" decoding="async">${mv && VIDS.has(n) ? `<video muted loop playsinline preload="none" data-src="hero/rail/${n}.mp4"></video>` : ""}</div>`;
+  wall.innerHTML = Array.from({length:n}, (_, i) => {
+    const base = ROWS[i % 4], k = Math.floor(i / 4) * 3, list = base.slice(k).concat(base.slice(0, k));
+    const one = list.map(t => tile(t, !sp || i % 2 === 0)).join("");  // スマホは同時に回る数を抑えるため、横の段（偶数段）だけ動画にする
+    return `<div class="row${i % 2 ? " rev" : ""}" style="--dur:${[96,120,104,132,112,140,100][i]}s">${one}${one}</div>`;
+  }).join("");
+
+  let heroOn = true, ready = document.readyState === "complete";
+  const vis = new Set();
+  const sync = v => {
+    if (ready && heroOn && !document.hidden && vis.has(v)) {
+      if (!v.src) { v.src = v.dataset.src; v.addEventListener("playing", () => v.classList.add("on"), {once:true}); }
+      v.muted = true; v.play().catch(()=>{});
+    } else v.pause();
+  };
+  const syncAll = () => { hero.classList.toggle("still", !heroOn || document.hidden); wall.querySelectorAll("video").forEach(sync); };
+  const vio = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); sync(e.target); }), {root:hero});
+  wall.querySelectorAll("video").forEach(v => vio.observe(v));
+  new IntersectionObserver(([e]) => { heroOn = e.isIntersecting; syncAll(); }).observe(hero);
+  document.addEventListener("visibilitychange", syncAll);
+  if (!ready) addEventListener("load", () => { ready = true; syncAll(); }, {once:true});
 }
 
 $("tools").innerHTML = ["Python","Remotion","ffmpeg","画像生成","動画生成（Wan 2.2）","VOICEVOX","Fish Audio","YouTube Data API"].map(t => `<li>${t}</li>`).join("");

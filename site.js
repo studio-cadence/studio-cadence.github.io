@@ -23,7 +23,7 @@ const SITE = {
 
   // 見本 0（先頭）: デモリール v12（2026-11-26 本人合格。元 C:/dev/video/studio-cadence-demo/production/reel-v1/out/web、43.67 秒）。
   // 事実は profile/works/cadence-reel.md。題は CW の公開プロフィールの項目「デモリール：作れる映像の幅（43秒）」と同じ。
-  // リールを差し替えたら demo/ の 2 つと len・made を直す。src が空のあいだは poster の上に「準備中」を出す
+  // リールを差し替えたら demo/ の 2 つと len・made を直す（poster は mp4 の 1 フレーム目を ffmpeg で書き出す。本人 11/29）。src が空のあいだは poster の上に「準備中」を出す
   demo: {
     src: "demo/cadence-reel.mp4", poster: "demo/cadence-reel.jpg", len: "0:43",
     t: "デモリール：作れる映像の幅（43秒）",
