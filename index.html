@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CADENCE — 題材に合わせて描き分ける動画制作</title>
-<meta name="description" content="CADENCE は、歴史の長尺ドキュメンタリーから解説ショート、YouTube 漫画、再現ドラマまで、題材に合わせて絵と声を作り分ける動画制作です。独自の AI を組み込んだ制作の仕組みで、台本から声・絵・動き・字幕までを一貫して仕上げます。">
+<meta name="description" content="CADENCE は、歴史の解説、YouTube 漫画、30 秒のショートなどの動画を作っています。台本・絵・声・字幕まで、自作の道具と AI を使って作ります。">
 <meta property="og:title" content="CADENCE — 題材に合わせて描き分ける動画制作">
-<meta property="og:description" content="歴史の長尺ドキュメンタリーから解説ショート、YouTube 漫画、再現ドラマまで。独自の AI を組み込んだ制作の仕組みで、台本から声・絵・動き・字幕までを一貫して仕上げます。">
+<meta property="og:description" content="CADENCE は、歴史の解説、YouTube 漫画、30 秒のショートなどの動画を作っています。台本・絵・声・字幕まで、自作の道具と AI を使って作ります。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://studio-cadence.github.io/">
 <meta property="og:image" content="https://studio-cadence.github.io/bg/sekigahara-long.jpg">
@@ -80,10 +80,7 @@ p,li,figcaption,dd,small{text-wrap:pretty}
 .btn.red:hover{background:#fff;color:var(--ink)}
 .btn.line{background:rgb(24 25 29/.72);border:1px solid #45474d;color:#fff;padding:14px 21px}
 .btn.line:hover{background:#2f3034}
-.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;margin:clamp(24px,3vw,40px) 0 0;padding:0;list-style:none;font:700 13px/1.5 var(--sans);color:#d6d8dd;text-shadow:0 1px 12px rgb(0 0 0/.6)}
-.facts b{font:400 20px/1 var(--display);color:#fff;margin-right:4px}
-.facts small{font-size:11px;color:#b9bcc3}
-@media (max-width:640px){.facts{gap:10px 20px}.facts small{display:block;margin-top:2px}}
+.facts{margin:clamp(24px,3vw,40px) 0 0;font:700 15px/1.6 var(--sans);color:#e6e8ec;text-shadow:0 1px 12px rgb(0 0 0/.6)}
 
 
 /* 節 */
@@ -115,18 +112,6 @@ p,li,figcaption,dd,small{text-wrap:pretty}
 @media (max-width:900px){.feature{grid-template-columns:1fr}}
 
 
-/* 受託の仕事 */
-.jobs{background:var(--ink);color:var(--paper);margin-top:clamp(64px,8vw,120px);padding-block:clamp(48px,6vw,88px)}
-.jobs .sec-h small{color:#b9bcc3}
-.jobs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
-.job{border:1px solid #3a3c43;border-radius:4px;padding:22px 22px 24px;background:#1c1d21}
-.job .k{font:700 12px/1 var(--sans);color:var(--yellow);letter-spacing:.06em}
-.job h3{margin:10px 0 0;font:400 19px/1.45 var(--display);text-wrap:balance}
-.job p{margin:10px 0 0;font-size:14px;color:#c3c6cc}
-.jobs .how{margin:clamp(22px,3vw,36px) 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 22px;align-items:start;border-top:1px solid #3a3c43;padding-top:clamp(18px,2.4vw,28px)}
-.jobs .how b{font:400 clamp(18px,1.8vw,24px)/1.4 var(--display);color:#fff}
-.jobs .how p{margin:0;color:#c3c6cc;max-width:52em}
-@media (max-width:900px){.jobs-grid{grid-template-columns:1fr}.jobs .how{grid-template-columns:1fr}}
 
 /* つくり方 */
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin:0;padding:0;list-style:none;border-top:2px solid var(--ink)}
@@ -186,7 +171,7 @@ footer .cred{display:flex;flex-direction:column;gap:4px}
 <header class="navbar">
   <div class="wrap nav">
     <a class="brand" href="#">CADENCE</a><span class="sp"></span>
-    <span class="links"><a href="#feature">見本</a><a href="#jobs">受託</a><a href="#service">ご依頼</a><a class="go" href="#contact">相談する</a></span>
+    <span class="links"><a href="#feature">見本</a><a href="#process">つくり方</a><a href="#service">ご依頼</a><a class="go" href="#contact">相談する</a></span>
   </div>
 </header>
 
@@ -196,64 +181,48 @@ footer .cred{display:flex;flex-direction:column;gap:4px}
   </div>
   <div class="wrap hero-in">
     <p class="eyebrow">CADENCE<small>動画制作</small></p>
-    <h1>題材に合わせて、<em>絵も声も</em>作り分ける。</h1>
-    <p class="lead">歴史の長尺ドキュメンタリーから、30 秒の解説ショート、YouTube 漫画、漫画調の再現ドラマまで。独自の AI を組み込んだ制作の仕組みで、台本から声・絵・動き・字幕までを一貫して仕上げます。</p>
+    <h1>題材に合わせて<wbr><em>描き分ける</em><wbr>動画制作</h1>
+    <p class="lead">歴史の解説、YouTube 漫画、30 秒のショートなどを作っています。台本・絵・声・字幕まで、自作の道具と AI を使って作ります。</p>
     <div class="ctas"><a class="btn red" href="#contact">相談する →</a><a class="btn line" href="#feature">デモリールを見る</a></div>
-    <ul class="facts">
-      <li><b>10 以上</b>自分で開設した YouTube チャンネル</li>
-      <li><b>122 本</b>「日本むかしぐらし」の動画 <small>（2026-11-26 時点、過去の作品を含む）</small></li>
-      <li><b>25 本ほど</b>作った長尺の動画</li>
-    </ul>
+    <!-- 数字の並び(チャンネル数・本数・長尺の本数)はやめ、この 1 行だけにする(本人 2026-11-29。全部合わせて数百本、TASK-95) -->
+    <p class="facts">これまでに数百本の動画を作ってきました。</p>
   </div>
 </section>
 
 <main class="wrap">
   <section class="sec" id="feature">
-    <div class="sec-h"><span class="no">01</span><h2>見本</h2><small>作れる映像の幅をまとめた 43 秒のデモリールと、関ヶ原の長尺。どちらもこのページで再生します</small></div>
+    <div class="sec-h"><span class="no">01</span><h2>見本</h2><small>43 秒のデモリールと、約 12 分の関ヶ原の解説。押すとこのページで再生します</small></div>
     <div class="feature" id="demoBox"></div>
     <div class="feature" id="featureBox"></div>
   </section>
-</main>
 
-<section class="jobs" id="jobs">
-  <div class="wrap">
-    <div class="sec-h"><span class="no">02</span><h2>受託の仕事</h2><small>受託の作品は、先方との約束で公開していません。種類と作り方だけ書きます</small></div>
-    <div class="jobs-grid">
-      <div class="job"><div class="k">制作の仕組みづくり</div><h3>YouTube 漫画を台本から作る仕組み</h3><p>先方の台本の形と画風に合わせて、台本から漫画動画を作る仕組みを作って納めた。その後、15〜20 分の漫画動画の制作も続けて受けた。</p></div>
-      <div class="job"><div class="k">実写の編集</div><h3>撮った素材を、伝わる尺に</h3><p>先方が撮った素材から、工程が分かる約 10 分の体験動画や、SNS 用の約 30 秒の動画に。字幕・見出し・BGM を付ける。</p></div>
-    </div>
-    <div class="how"><b>仕組みから作るので、<br class="pc">2 本目から速い</b><p>受託では、尺・絵柄・声・字幕の決まりを先方に合わせて仕組みにし、同じ品質で続けて作ります。自分のチャンネルでも、短尺の仕組みを土台に長尺用の仕組みを足し、着手から公開までを 1 日で行いました（上の見本の関ヶ原）。</p></div>
-  </div>
-</section>
-
-<main class="wrap">
   <section class="sec" id="process">
-    <div class="sec-h"><span class="no">03</span><h2>つくり方</h2></div>
+    <div class="sec-h"><span class="no">02</span><h2>つくり方</h2><small>ご依頼のときの流れです。自分のチャンネルの動画も同じ手順で作っています</small></div>
     <ol class="steps">
-      <li><b><span>1</span>型を決める</b><p>尺・絵柄・声・字幕の決まりと、参考の動画をうかがう。</p></li>
-      <li><b><span>2</span>台本</b><p>お持ち込みの台本でも、こちらで書いても。確定してから絵に進む。</p></li>
-      <li><b><span>3</span>声と絵</b><p>合成音声か支給の語り。場面ごとに絵を起こし、要所は動かす。同じ人物の顔はそろえる。</p></li>
-      <li><b><span>4</span>組み立て</b><p>字幕・ふりがな・地図・図解・効果音・BGM を付け、音量をそろえて書き出す。</p></li>
-      <li><b><span>5</span>2 本目から</b><p>決めた型を仕組みに残し、同じ品質で続けて作る。</p></li>
+      <li><b><span>1</span>型を決める</b><p>尺・絵柄・声・字幕の決まりと、参考の動画をうかがいます。参考の動画は、カメラの動きや字幕の位置まで見て合わせます。</p></li>
+      <li><b><span>2</span>台本</b><p>お持ち込みの台本でも、こちらで書いても構いません。台本が決まってから絵に入ります。</p></li>
+      <li><b><span>3</span>声と絵</b><p>声は合成音声か、支給の音声を使います。場面ごとに絵を作り、要所は動かします。同じ人物の顔は最後までそろえます。</p></li>
+      <li><b><span>4</span>組み立てと確認</b><p>字幕・ふりがな・地図・図解・効果音・BGM を付けて書き出します。書き出した後に、音量、音と絵のずれ、字幕のはみ出し、台本との食い違いを機械で確かめます。</p></li>
+      <li><b><span>5</span>続けて作る</b><p>決めた型は道具に残します。2 本目からは、その型から作ります。</p></li>
     </ol>
     <ul class="tools" id="tools"></ul>
   </section>
 
   <section class="sec" id="service">
-    <div class="sec-h"><span class="no">04</span><h2>お請けできること</h2></div>
+    <div class="sec-h"><span class="no">03</span><h2>お請けできること</h2></div>
     <div class="svc">
-      <div><b>YouTube 漫画</b><p>体験談・再現ドラマ・逆転劇・商品の物語を、漫画の絵と声で。</p></div>
+      <div><b>YouTube 漫画</b><p>体験談、再現ドラマ、逆転劇、商品の物語など。漫画の絵に声を付けます。</p></div>
       <div><b>解説動画</b><p>歴史・雑学・仕組みの解説。ショートから 20 分ほどの長尺まで。</p></div>
       <div><b>お手持ちの映像の編集</b><p>テロップ・効果音・BGM、切り抜き・ダイジェスト。字幕だけも。</p></div>
       <div><b>紹介・広報・研修</b><p>商品やサービスの紹介、企業・団体の紹介、研修や教材の解説。</p></div>
       <div><b>チャンネルの企画・運用</b><p>題材選び・台本・投稿の予約から、視聴データを見た改善まで。</p></div>
-      <div><b>制作の仕組みの構築</b><p>お客様の台本の形・画風に合わせ、台本から動画までを作る仕組みを作って納める。</p></div>
+      <div><b>制作の仕組みの構築</b><p>お客様の台本の形と画風に合わせて、台本から動画を作る道具を作って納めます。</p></div>
     </div>
     <div class="to-req"><p>種類ごとの納期の目安・見本・流れ・著作権の扱いは、ご依頼のページにまとめています。</p><a href="request/">ご依頼のページへ →</a></div>
   </section>
 
   <section class="sec" id="faq">
-    <div class="sec-h"><span class="no">05</span><h2>よくある質問</h2></div>
+    <div class="sec-h"><span class="no">04</span><h2>よくある質問</h2></div>
     <div class="faq">
       <details open><summary>何を書いて送ればいいですか</summary><div class="a"><p>作りたいもの（上のどれに近いか。当てはまらなくても大丈夫です）・本数・使う場所（ご自身のチャンネル／広告／社内・イベントなど）・希望の時期・お手持ちの素材の有無。下の「メールを書く」を押すと、この項目入りのひな形が開きます。</p></div></details>
       <details><summary>返信はいつ来ますか</summary><div class="a"><p>2 日以内にお返事します。</p></div></details>
