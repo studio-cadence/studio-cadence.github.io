@@ -10,6 +10,9 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://studio-cadence.github.io/request/">
 <meta property="og:image" content="https://studio-cadence.github.io/bg/sekigahara-long.jpg">
+<link rel="icon" href="../favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../brand/mark-navy.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../brand/apple-touch-icon.png" sizes="180x180">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap">
@@ -28,14 +31,17 @@ p,li,figcaption,dd,small,td{text-wrap:pretty}
 .wrap{padding-inline:clamp(16px,4vw,56px)}
 .navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:3px solid var(--ink)}
 .nav{display:flex;align-items:center;gap:22px;padding-block:14px;font:700 13px/1 var(--sans)}
-.nav .brand{font:400 18px/1 var(--display);letter-spacing:.02em;text-decoration:none}
+.nav .brand{display:block;flex:none}
+.nav .brand img{display:block;width:154px;height:auto}
 .nav .sp{flex:1}
 .nav a{text-decoration:none;border-bottom:3px solid transparent}
 .nav a:hover{border-color:var(--yellow)}
 .nav .links{display:flex;gap:22px}
 .nav .links .go{background:var(--red);color:var(--panel);padding:7px 10px 6px;border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink)}
 .nav .links .go:hover{border-color:var(--ink);background:var(--ink)}
-@media (max-width:640px){.nav{gap:10px;padding-block:4px}.nav .brand{font-size:13px}.nav .links{gap:2px;font-size:13px;overflow-x:auto;scrollbar-width:none;align-items:center}.nav .links a{flex:0 0 auto;display:flex;align-items:center;min-height:44px;min-width:42px;justify-content:center;padding:0 3px}.nav .links .go{min-height:40px;padding:0 7px;margin-left:2px}}
+@media (max-width:640px){.nav{gap:10px;padding-block:4px}.nav .brand img{width:104px}.nav .links{gap:2px;font-size:13px;overflow-x:auto;scrollbar-width:none;align-items:center}.nav .links a{flex:0 0 auto;display:flex;align-items:center;min-height:44px;min-width:34px;justify-content:center;padding:0 3px}.nav .links .go{min-height:40px;padding:0 7px;margin-left:2px}}
+
+@media (max-width:360px){.nav{gap:4px}.nav .sp{display:none}.nav .links a{min-width:28px;padding:0;font-size:12px;white-space:nowrap}.nav .links .go{padding:0 3px;margin-left:0}}
 
 .koma{background:var(--panel);border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
 .head{margin-top:clamp(28px,5vw,64px);padding:clamp(20px,3vw,36px);max-width:980px}
@@ -123,7 +129,7 @@ footer a{text-decoration:none;border-bottom:2px solid var(--yellow)}
 
 <div class="wrap navbar">
   <nav class="nav">
-    <a class="brand" href="../">CADENCE</a><span class="sp"></span>
+    <a class="brand" href="../"><img src="../brand/lockup-ink.svg" width="399" height="80" alt="CADENCE"></a><span class="sp"></span>
     <span class="links"><a href="#kinds">種類</a><a href="#samples">見本</a><a href="#flow">流れ</a><a href="#terms">権利</a><a class="go" href="#contact">相談する</a></span>
   </nav>
 </div>

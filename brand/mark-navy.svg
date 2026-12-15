@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">CADENCE · 記号</title>
+  <rect width="120" height="120" fill="#112F48" />
+  <g fill="#FFFFFF">
+    <g transform="translate(22.5000 26.0000) scale(1.000000 1.000000)">
+      <path d="M0 0H10C27 0 38 12 38 30V68H20V31C20 23 17 18 9 18H0Z" />
+      <path d="M57 16H75V33L64 44V68H46V37L57 26Z" />
+    </g>
+  </g>
+</svg>
