@@ -71,13 +71,12 @@ p,li,figcaption,dd,small{text-wrap:pretty}
 .hero-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 58% 52% at 50% 50%,rgb(14 9 18/.82),rgb(14 9 18/.5) 70%,rgb(14 9 18/.35)),linear-gradient(rgb(14 9 18/.55),transparent 22%,transparent 72%,rgb(14 9 18/.85))}
 @media (max-width:640px){.hero-bg::after{background:radial-gradient(ellipse 90% 60% at 50% 50%,rgb(14 9 18/.85),rgb(14 9 18/.55) 80%,rgb(14 9 18/.4)),linear-gradient(rgb(14 9 18/.5),transparent 20%,transparent 75%,rgb(14 9 18/.85))}}
 .hero-in{position:relative;z-index:1;width:min(100%,58rem);margin-inline:auto}
-.hero .eyebrow{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 18px}
-.hero .eyebrow img{width:clamp(112px,11vw,144px);height:auto;filter:drop-shadow(0 1px 8px rgb(0 0 0/.5))}
-.hero .eyebrow small{font:700 12px/1 var(--sans);letter-spacing:.14em;color:var(--yellow)}
+.hero .eyebrow{display:flex;justify-content:center;margin:0 0 18px}
+.hero .eyebrow img{width:clamp(112px,11vw,144px);height:auto;filter:drop-shadow(0 1px 2px rgb(0 0 0/.78)) drop-shadow(0 1px 8px rgb(0 0 0/.5))}
 /* 句の途中で折らない。折れるのは「、」の後だけ（ポートフォリオで 390px のとき 1 字だけ落ちた。本人 11/26）。入らない幅では anywhere で折る */
 .hero h1{margin:0;font:400 clamp(30px,5.2vw,68px)/1.24 var(--display);letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere}
 .hero h1 em{font-style:normal;color:var(--yellow)}
-.hero .eyebrow,.hero h1,.lead{text-shadow:0 1px 20px rgb(0 0 0/.5)}
+.hero h1,.lead{text-shadow:0 1px 20px rgb(0 0 0/.5)}
 .lead{margin:clamp(16px,2vw,24px) auto 0;font-size:clamp(15px,1.25vw,17px);line-height:1.95;color:#e1e6ec;max-width:38em}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:clamp(24px,3vw,40px)}
 .btn{display:inline-flex;align-items:center;gap:8px;font:400 16px/1 var(--display);text-decoration:none;padding:15px 22px;border-radius:3px}
@@ -185,7 +184,7 @@ footer .cred{display:flex;flex-direction:column;gap:4px}
     <div class="wall" id="wall"></div>
   </div>
   <div class="wrap hero-in">
-    <p class="eyebrow"><img src="./brand/lockup-purple.webp" width="324" height="65" alt="CADENCE"><small>動画制作</small></p>
+    <p class="eyebrow"><img src="./brand/lockup-purple.webp" width="324" height="65" alt="CADENCE"></p>
     <h1>題材に合わせて<wbr><em>描き分ける</em><wbr>動画制作</h1>
     <p class="lead">歴史の解説、YouTube 漫画、30 秒のショートなどを作っています。台本・絵・声・字幕まで、自作の道具と AI を使って作ります。</p>
     <div class="ctas"><a class="btn red" href="#contact">相談する →</a><a class="btn line" href="#feature">デモリールを見る</a></div>
