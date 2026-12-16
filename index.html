@@ -94,7 +94,7 @@ p,li,figcaption,dd,small{text-wrap:pretty}
 .sec-h .no{font:900 13px/1 var(--wide);color:var(--red);letter-spacing:.06em}
 .sec-h small{font:700 13px/1.5 var(--sans);color:var(--ink-2)}
 
-/* 見本: デモリール → 関ヶ原（どちらもこのページで再生）。2 段とも同じ形 */
+/* 見本: デモリール → 関ヶ原 → 対談の編集（どれもこのページで再生）。3 段とも同じ形 */
 .feature + .feature{margin-top:clamp(36px,4.4vw,64px);padding-top:clamp(36px,4.4vw,64px);border-top:1px solid var(--line)}
 .feature{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,3.2vw,48px);align-items:start}
 .player{position:relative;aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;cursor:pointer}
@@ -195,9 +195,10 @@ footer .cred{display:flex;flex-direction:column;gap:4px}
 
 <main class="wrap">
   <section class="sec" id="feature">
-    <div class="sec-h"><span class="no">01</span><h2>見本</h2><small>43 秒のデモリールと、約 12 分の関ヶ原の解説。押すとこのページで再生します</small></div>
+    <div class="sec-h"><span class="no">01</span><h2>見本</h2><small>43 秒のデモリール、約 12 分の関ヶ原の解説、対談の編集。押すとこのページで再生します</small></div>
     <div class="feature" id="demoBox"></div>
     <div class="feature" id="featureBox"></div>
+    <div class="feature" id="taidanBox"></div>
   </section>
 
   <section class="sec" id="process">
@@ -244,7 +245,7 @@ footer .cred{display:flex;flex-direction:column;gap:4px}
 
   <footer>
     <span>© 2026 CADENCE</span>
-    <span class="cred"><span>作品の音声: VOICEVOX:青山龍星 ／ Fish Audio<span class="nw">（じん）</span></span><span>音楽: BGMer・甘茶の音楽工房・OpenTracks</span><span>効果音: 効果音ラボ</span><span>デモリールの曲: "Club Diver" Kevin MacLeod (incompetech.com)<span class="nw">（CC BY 4.0）</span>／地図: 地理院タイル・ETOPO 2022</span><span>絵: 自作（AI 生成）・パブリックドメインの資料<span class="nw">（国立国会図書館ほか）</span></span><span>各動画の出典は概要欄に記載</span></span>
+    <span class="cred"><span>作品の音声: VOICEVOX:青山龍星 ／ Fish Audio<span class="nw">（じん）</span></span><span>音楽: BGMer・甘茶の音楽工房・OpenTracks</span><span>効果音: 効果音ラボ</span><span>デモリールの曲: "Club Diver" Kevin MacLeod (incompetech.com)<span class="nw">（CC BY 4.0）</span>／地図: 地理院タイル・ETOPO 2022</span><span>対談の見本: 素材 UNPLUGGED PODCAST<span class="nw">（CC BY）</span>を編集した自主制作・曲 "Facile" Kevin MacLeod (incompetech.com)<span class="nw">（CC BY 4.0）</span></span><span>絵: 自作（AI 生成）・パブリックドメインの資料<span class="nw">（国立国会図書館ほか）</span></span><span>各動画の出典は概要欄に記載</span></span>
   </footer>
 </main>
 
@@ -283,6 +284,25 @@ $("featureBox").innerHTML = `
 const play = () => { const p = $("player"); if (p.dataset.on) return; p.dataset.on = 1; p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${F.v}?autoplay=1&rel=0" title="${esc(F.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
 $("player").addEventListener("click", play);
 $("player").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); play(); } });
+
+// 見本 3 段目（対談の編集）: 関ヶ原と同じく、押すとこのページで YouTube を再生する
+{
+  const T = SITE.taidan;
+  $("taidanBox").innerHTML = `
+  <div class="player" id="taidanPlayer" role="button" tabindex="0" aria-label="${esc(T.t)} を再生">
+    <img src="bg/${T.slug}.jpg" alt="" loading="lazy"><button class="play" type="button" aria-label="再生"></button><span class="len">${T.len}</span>
+  </div>
+  <div>
+    <span class="form">${T.form}</span>
+    <h3>${esc(T.t)}</h3>
+    <p>${T.note}</p>
+    <ul class="made">${T.made.map(m => `<li>${m}</li>`).join("")}</ul>
+    <a class="yt" href="https://youtu.be/${T.v}" target="_blank" rel="noopener">YouTube で開く →</a>
+  </div>`;
+  const playT = () => { const p = $("taidanPlayer"); if (p.dataset.on) return; p.dataset.on = 1; p.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${T.v}?autoplay=1&rel=0" title="${esc(T.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
+  $("taidanPlayer").addEventListener("click", playT);
+  $("taidanPlayer").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); playT(); } });
+}
 
 // 見本 1 段目（デモリール）。押すとこのページで音つきで再生する（動画の読み込みは押してから）
 $("demoBox").innerHTML = `
