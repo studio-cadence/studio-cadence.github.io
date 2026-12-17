@@ -25,7 +25,7 @@ const SITE = {
   // 事実は profile/works/cadence-reel.md。題は CW の公開プロフィールの項目「デモリール：作れる映像の幅（71秒）」と同じ。
   // リールを差し替えたら demo/ の 2 つと len・made を直す（poster は mp4 の 1 フレーム目を ffmpeg で書き出す。本人 11/29）。src が空のあいだは poster の上に「準備中」を出す
   demo: {
-    src: "demo/cadence-reel.mp4?v=20261216", poster: "demo/cadence-reel.jpg", len: "1:11",
+    src: "demo/cadence-reel.mp4?v=20261217", poster: "demo/cadence-reel.jpg", len: "1:11",
     t: "デモリール：作れる映像の幅（71秒）",
     form: "16:9・71 秒",
     note: "種類の違う映像を 71 秒につないだリールです。左下に、その場面の種類が出ます。",
